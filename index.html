@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ========== SEO PRIMARY ========== -->
+<title>LLMKit — Free Token Counter, Model Picker & AI Tools for Developers</title>
+<meta name="description" content="8 free browser-based tools for developers working with LLMs: token counter for GPT-4o, Claude & Gemini, model picker, context window visualizer, API cost calculator, prompt formatter. No signup, no server.">
+<meta name="keywords" content="token counter, LLM tools, AI developer tools, GPT-4 token counter, Claude token counter, Gemini token counter, context window calculator, LLM model comparison, API cost calculator, prompt formatter, prompt engineering tools, free AI tools, JSON schema builder, system prompt library">
+<link rel="canonical" href="https://Fefefrost5.github.io/llmkit/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="fefefrost5">
+
+<!-- ========== OPEN GRAPH ========== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="LLMKit — Free Token Counter & LLM Tools for Developers">
+<meta property="og:description" content="Token counter, model picker, context window visualizer, API cost calculator & more. 100% free, no signup, runs in your browser.">
+<meta property="og:url" content="https://Fefefrost5.github.io/llmkit/">
+<meta property="og:site_name" content="LLMKit">
+
+<!-- ========== TWITTER ========== -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLMKit — Free Token Counter & LLM Tools">
+<meta name="twitter:description" content="8 free browser-based AI developer tools. No signup, no server required.">
+
+<!-- ========== JSON-LD STRUCTURED DATA ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLMKit",
+  "description": "Free browser-based AI developer tools: token counter for GPT-4o, Claude and Gemini, LLM model picker, context window visualizer, API cost calculator, prompt formatter, JSON schema builder, and system prompt library.",
+  "url": "https://Fefefrost5.github.io/llmkit/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Token Counter for GPT-4o, Claude Sonnet, Gemini Pro and more",
+    "LLM Model Picker with 5-question recommendation engine",
+    "Context Window Visualizer",
+    "API Cost Calculator",
+    "Prompt Formatter for Claude XML and GPT Markdown",
+    "Temperature Explorer with examples",
+    "JSON Schema Builder for structured outputs",
+    "System Prompt Library with 12+ ready-to-use prompts"
+  ],
+  "author": { "@type": "Person", "name": "fefefrost5", "url": "https://ko-fi.com/fefefrost5" }
+}
+</script>
+
+<!-- ========== FAVICON SVG ========== -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='24' height='5' rx='2.5' fill='%23FF6B2B'/%3E%3Crect x='4' y='13.5' width='16' height='5' rx='2.5' fill='%23FF6B2B' opacity='.72'/%3E%3Crect x='4' y='21' width='8' height='5' rx='2.5' fill='%23FF6B2B' opacity='.4'/%3E%3C/svg%3E">
+
+<!-- ========== FONTS ========== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ======================================================
+   DESIGN SYSTEM
+====================================================== */
+:root {
+  --bg:           #F8F7F4;
+  --surface:      #FFFFFF;
+  --surface-2:    #F4F3F0;
+  --border:       #E5E4DF;
+  --border-2:     #C8C7C2;
+  --text:         #1A1A18;
+  --muted:        #6B6B66;
+  --faint:        #A8A8A2;
+  --accent:       #FF6B2B;
+  --accent-light: #FFF3EE;
+  --accent-mid:   #FFD4BC;
+  --green:        #16A34A;
+  --green-light:  #ECFDF5;
+  --red:          #DC2626;
+  --r:            8px;
+  --r-lg:         12px;
+  --sans:         'Bricolage Grotesque', Georgia, serif;
+  --mono:         'JetBrains Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+img, svg { display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { cursor: pointer; font-family: var(--sans); border: none; }
+textarea, input, select {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 9px 12px;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color .15s;
+}
+textarea { resize: vertical; }
+textarea:focus, input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,43,.08); }
+select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A8A8A2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
+input[type=number] { -moz-appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* ======================================================
+   LAYOUT
+====================================================== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ======================================================
+   HEADER
+====================================================== */
+header {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner { display: flex; align-items: center; height: 54px; gap: 12px; }
+
+.logo { display: flex; align-items: center; gap: 9px; color: var(--text); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.logo:hover { text-decoration: none; }
+.logo-mark { display: flex; flex-direction: column; gap: 3px; }
+.logo-bar { height: 4px; border-radius: 2px; background: var(--accent); }
+.logo-bar:nth-child(1) { width: 22px; }
+.logo-bar:nth-child(2) { width: 15px; opacity: .72; }
+.logo-bar:nth-child(3) { width: 8px;  opacity: .40; }
+
+.header-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.header-links a {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 13px; color: var(--muted); padding: 5px 10px;
+  border-radius: var(--r); transition: background .15s, color .15s;
+}
+.header-links a:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+.btn-kofi {
+  font-weight: 500; font-size: 12px !important;
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-mid);
+  border-radius: 20px !important;
+  padding: 5px 14px !important;
+}
+.btn-kofi:hover { background: #FFE8D9 !important; }
+
+/* ======================================================
+   HERO
+====================================================== */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 44px 0 32px;
+}
+.hero h1 {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 600; line-height: 1.2; letter-spacing: -.025em;
+  max-width: 560px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-sub { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 500px; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.pill {
+  font-size: 11px; font-weight: 500; background: var(--surface-2);
+  border: 1px solid var(--border); color: var(--muted);
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* ======================================================
+   TOOL GRID
+====================================================== */
+.tools-section { padding: 32px 0 4px; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--faint); margin-bottom: 14px;
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.tool-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 18px 16px 16px;
+  cursor: pointer; transition: border-color .15s, transform .12s, box-shadow .12s;
+  position: relative; user-select: none;
+}
+.tool-card:hover {
+  border-color: var(--border-2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.tool-card:active { transform: translateY(0); }
+.tool-card.active { border-color: var(--accent); border-left-width: 3px; }
+.t-icon {
+  width: 34px; height: 34px; background: var(--accent-light);
+  border-radius: var(--r); display: flex; align-items: center;
+  justify-content: center; margin-bottom: 11px;
+}
+.t-name { font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
+.t-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.t-arrow { position: absolute; top: 16px; right: 14px; color: var(--faint); font-size: 13px; transition: color .15s, transform .15s; }
+.tool-card:hover .t-arrow, .tool-card.active .t-arrow { color: var(--accent); transform: translateX(2px); }
+
+/* ======================================================
+   WORKSPACE
+====================================================== */
+.workspace {
+  display: none; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 24px; margin: 8px 0 0;
+  animation: fadeSlide .2s ease;
+}
+.workspace.visible { display: block; }
+@keyframes fadeSlide { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+.ws-header {
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 16px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.ws-title { font-size: 15px; font-weight: 600; }
+.ws-badge { font-size: 10px; font-weight: 500; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-mid); border-radius: 20px; padding: 2px 8px; margin-left: 4px; }
+.ws-close {
+  margin-left: auto; font-size: 12px; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 5px 12px;
+  transition: background .15s;
+}
+.ws-close:hover { background: #FFEBE1; color: var(--accent); }
+
+.tool-panel { display: none; }
+.tool-panel.active { display: block; }
+
+/* ======================================================
+   COMMON TOOL UI
+====================================================== */
+.tool-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 680px) { .tool-cols { grid-template-columns: 1fr; } }
+
+.t-label { font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 7px; }
+
+.stat-row { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-big { font-size: 32px; font-weight: 600; font-family: var(--mono); line-height: 1; }
+.stat-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* TABLES */
+.t-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+.t-table th { text-align: left; padding: 5px 8px; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); border-bottom: 1px solid var(--border); }
+.t-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.t-table tr:last-child td { border-bottom: none; }
+.t-table tr:hover td { background: var(--surface-2); }
+.mono { font-family: var(--mono); }
+.m-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+.bar-wrap { background: var(--border); border-radius: 3px; height: 6px; width: 90px; display: inline-block; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width .3s ease; }
+
+/* BUTTONS */
+.btn {
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  padding: 7px 14px; border-radius: var(--r);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  cursor: pointer; transition: background .15s, border-color .15s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.btn:hover { background: var(--surface-2); }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { background: #E55E1E; border-color: #E55E1E; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.copy-btn {
+  font-family: var(--sans); font-size: 12px; font-weight: 500; cursor: pointer;
+  background: var(--accent-light); color: var(--accent);
+  border: 1px solid var(--accent-mid); border-radius: var(--r);
+  padding: 5px 12px; transition: background .15s;
+}
+.copy-btn:hover { background: #FFE8D9; }
+.copy-btn.ok { background: var(--green-light) !important; color: var(--green) !important; border-color: #BBF7D0 !important; }
+
+/* ======================================================
+   TOOL-SPECIFIC: MODEL PICKER
+====================================================== */
+.q-progress { display: flex; gap: 4px; margin-bottom: 20px; }
+.q-dot { height: 3px; flex: 1; background: var(--border); border-radius: 2px; transition: background .2s; }
+.q-dot.done { background: var(--accent); }
+.q-step { display: none; }
+.q-step.active { display: block; }
+.q-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+.q-options { display: flex; flex-direction: column; gap: 7px; }
+.q-opt {
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r);
+  cursor: pointer; font-size: 13.5px; transition: all .12s;
+}
+.q-opt:hover { border-color: var(--accent); background: var(--accent-light); }
+.q-opt.sel { border-color: var(--accent); background: var(--accent-light); }
+
+.rec-cards { display: flex; flex-direction: column; gap: 8px; }
+.rec-card { border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+.rec-card.top { border-color: var(--accent-mid); background: var(--accent-light); }
+.rec-rank { font-size: 11px; font-weight: 600; color: var(--faint); min-width: 18px; padding-top: 2px; }
+.rec-card.top .rec-rank { color: var(--accent); }
+.rec-name { font-size: 14px; font-weight: 600; }
+.rec-why { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.rec-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.rec-badge { font-size: 10px; font-weight: 500; background: rgba(0,0,0,.04); border: 1px solid var(--border); border-radius: 20px; padding: 2px 8px; color: var(--muted); }
+
+/* ======================================================
+   TOOL-SPECIFIC: TEMPERATURE
+====================================================== */
+.temp-val { font-size: 36px; font-weight: 600; font-family: var(--mono); color: var(--accent); }
+.temp-label { font-size: 13px; color: var(--muted); margin-top: 4px; margin-bottom: 14px; }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; border: none; background: var(--border); border-radius: 2px; padding: 0; }
+.temp-examples { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.temp-ex {
+  border-left: 3px solid var(--border); padding: 9px 13px;
+  background: var(--bg); border-radius: 0 var(--r) var(--r) 0;
+  font-size: 12.5px; font-style: italic; color: var(--muted); line-height: 1.5;
+}
+.temp-ex.hi { border-left-color: var(--accent); color: var(--text); background: var(--surface); }
+
+/* ======================================================
+   TOOL-SPECIFIC: PROMPT FORMATTER
+====================================================== */
+.fmt-opts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.fmt-opt {
+  font-size: 12px; font-weight: 500; padding: 5px 13px;
+  border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface); cursor: pointer; transition: all .12s;
+}
+.fmt-opt:hover { border-color: var(--accent); }
+.fmt-opt.on { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+pre.fmt-out {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px; font-family: var(--mono);
+  font-size: 12px; line-height: 1.65; min-height: 180px;
+  overflow: auto; white-space: pre-wrap; word-break: break-word;
+}
+
+/* ======================================================
+   TOOL-SPECIFIC: JSON SCHEMA
+====================================================== */
+.field-rows { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+.field-row { display: grid; grid-template-columns: 1fr 95px 60px auto; gap: 7px; align-items: center; }
+.field-row input, .field-row select { font-size: 12px; padding: 6px 9px; }
+.req-label { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.req-label input { width: auto !important; }
+.rm-btn { background: none; border: 1px solid var(--border); border-radius: var(--r); color: var(--faint); font-size: 14px; padding: 4px 8px; transition: all .12s; cursor: pointer; }
+.rm-btn:hover { background: #FFF0F0; color: var(--red); border-color: #FCA5A5; }
+pre.schema-out {
+  background: #1A1A18; color: #E2E0DC;
+  border-radius: var(--r); padding: 14px; font-size: 12px;
+  overflow: auto; max-height: 260px; font-family: var(--mono); line-height: 1.65;
+  white-space: pre;
+}
+.sk { color: #FF6B2B; } .sv { color: #81CF6E; } .sn { color: #79BFDF; } .sb { color: #D0A7FF; }
+
+/* ======================================================
+   TOOL-SPECIFIC: SYSTEM PROMPTS
+====================================================== */
+.sp-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.sp-filter {
+  font-size: 11px; font-weight: 500; padding: 4px 12px;
+  border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface); cursor: pointer; transition: all .12s;
+}
+.sp-filter:hover { border-color: var(--accent); }
+.sp-filter.on { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.sp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+.sp-cat { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 5px; }
+.sp-name { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+.sp-preview { font-size: 12px; color: var(--muted); line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 10px; }
+
+/* ======================================================
+   ABOUT + FOOTER
+====================================================== */
+.about-section { background: var(--surface); border-top: 1px solid var(--border); padding: 36px 0; margin-top: 36px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; margin-top: 14px; }
+.about-card h3 { font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+.about-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+footer { border-top: 1px solid var(--border); padding: 18px 0; background: var(--bg); }
+.footer-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--faint); }
+.footer-row a { color: var(--muted); }
+.footer-row a:hover { color: var(--text); text-decoration: none; }
+.dot { color: var(--border-2); margin: 0 2px; }
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+@media (max-width: 640px) {
+  .hero { padding: 28px 0 22px; }
+  .workspace { padding: 16px; }
+  .hide-sm { display: none; }
+  .field-row { grid-template-columns: 1fr 75px auto; }
+  .field-row .req-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========================================================
+     HEADER
+======================================================== -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="LLMKit — home">
+        <div class="logo-mark" aria-hidden="true">
+          <div class="logo-bar"></div>
+          <div class="logo-bar"></div>
+          <div class="logo-bar"></div>
+        </div>
+        LLMKit
+      </a>
+      <div class="header-links">
+        <a href="https://github.com/Fefefrost5/llmkit" class="hide-sm" aria-label="GitHub repository">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a href="https://ko-fi.com/fefefrost5" class="btn-kofi" aria-label="Support on Ko-fi">☕ Ko-fi</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========================================================
+     HERO
+======================================================== -->
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Every <em>LLM tool</em> you need,<br>right in your browser.</h1>
+      <p class="hero-sub">Token counter, model picker, context window visualizer, API cost calculator and more. 100% free — no signup, no server, no tracking.</p>
+      <div class="hero-pills">
+        <span class="pill">Token Counter</span>
+        <span class="pill">Model Picker</span>
+        <span class="pill">Context Window</span>
+        <span class="pill">Cost Calculator</span>
+        <span class="pill">Prompt Formatter</span>
+        <span class="pill">Temperature</span>
+        <span class="pill">JSON Schema</span>
+        <span class="pill">System Prompts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       TOOL GRID
+  ======================================================== -->
+  <section class="tools-section">
+    <div class="container">
+      <p class="section-eyebrow">8 tools · click to open</p>
+      <div class="tools-grid" id="toolsGrid" role="list">
+
+        <!-- 1. Token Counter -->
+        <article class="tool-card" data-tool="token-counter" role="listitem" tabindex="0" aria-label="Open Token Counter">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="19" height="18" viewBox="0 0 19 18" fill="none"><rect x="1" y="1" width="17" height="4" rx="2" fill="#FF6B2B"/><rect x="1" y="7" width="12" height="4" rx="2" fill="#FF6B2B" opacity=".72"/><rect x="1" y="13" width="7" height="4" rx="2" fill="#FF6B2B" opacity=".40"/></svg>
+          </div>
+          <div class="t-name">Token Counter</div>
+          <div class="t-desc">Count tokens for GPT-4o, Claude & Gemini. See input costs per model.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 2. Model Picker -->
+        <article class="tool-card" data-tool="model-picker" role="listitem" tabindex="0" aria-label="Open Model Picker">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="3" r="2" fill="#FF6B2B"/><line x1="9" y1="5" x2="9" y2="8.5" stroke="#FF6B2B" stroke-width="1.5"/><line x1="9" y1="8.5" x2="4.5" y2="12" stroke="#FF6B2B" stroke-width="1.5"/><line x1="9" y1="8.5" x2="13.5" y2="12" stroke="#FF6B2B" stroke-width="1.5"/><circle cx="4.5" cy="14.5" r="2" fill="#FF6B2B" opacity=".5"/><circle cx="13.5" cy="14.5" r="2" fill="#FF6B2B" opacity=".5"/></svg>
+          </div>
+          <div class="t-name">Model Picker</div>
+          <div class="t-desc">5 questions to find the right LLM for your exact use case.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 3. Context Window -->
+        <article class="tool-card" data-tool="context-window" role="listitem" tabindex="0" aria-label="Open Context Window Visualizer">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="3" width="16" height="12" rx="2" stroke="#FF6B2B" stroke-width="1.5" fill="none"/><rect x="1" y="3" width="9" height="12" rx="2" fill="#FF6B2B" opacity=".2"/></svg>
+          </div>
+          <div class="t-name">Context Window</div>
+          <div class="t-desc">Visualize how much of each model's context your text fills.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 4. Cost Calculator -->
+        <article class="tool-card" data-tool="cost-calculator" role="listitem" tabindex="0" aria-label="Open API Cost Calculator">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#FF6B2B" stroke-width="1.5"/><text x="9" y="13" text-anchor="middle" fill="#FF6B2B" font-size="9" font-weight="700" font-family="serif">$</text></svg>
+          </div>
+          <div class="t-name">Cost Calculator</div>
+          <div class="t-desc">Estimate monthly API costs by request volume across all major models.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 5. Prompt Formatter -->
+        <article class="tool-card" data-tool="prompt-formatter" role="listitem" tabindex="0" aria-label="Open Prompt Formatter">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 5h12M3 9h8M3 13h10" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="13" r="2" fill="#FF6B2B" opacity=".6"/></svg>
+          </div>
+          <div class="t-name">Prompt Formatter</div>
+          <div class="t-desc">Format prompts with XML tags (Claude), Markdown (GPT), or clean output.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 6. Temperature -->
+        <article class="tool-card" data-tool="temperature" role="listitem" tabindex="0" aria-label="Open Temperature Explorer">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="8" y="2" width="2" height="8" rx="1" fill="#FF6B2B" opacity=".45"/><rect x="8" y="7" width="2" height="3" rx="1" fill="#FF6B2B"/><circle cx="9" cy="14" r="3" fill="#FF6B2B"/><path d="M11 5.5h2M11 7.5h1.5" stroke="#FF6B2B" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg>
+          </div>
+          <div class="t-name">Temperature</div>
+          <div class="t-desc">Explore how temperature 0–2 affects LLM outputs with real examples.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 7. JSON Schema -->
+        <article class="tool-card" data-tool="json-schema" role="listitem" tabindex="0" aria-label="Open JSON Schema Builder">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 3C3.5 3 2.5 4 2.5 5.5V8c0 1-.5 1.5-1.5 2 1 .5 1.5 1 1.5 2v2.5C2.5 16 3.5 17 5 17" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round"/><path d="M13 3c1.5 0 2.5 1 2.5 2.5V8c0 1 .5 1.5 1.5 2-1 .5-1.5 1-1.5 2v2.5C15.5 16 14.5 17 13 17" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="#FF6B2B"/></svg>
+          </div>
+          <div class="t-name">JSON Schema</div>
+          <div class="t-desc">Build JSON schemas for structured LLM outputs with a visual editor.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <!-- 8. System Prompts -->
+        <article class="tool-card" data-tool="system-prompts" role="listitem" tabindex="0" aria-label="Open System Prompt Library">
+          <div class="t-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="2.5" width="15" height="11" rx="2" stroke="#FF6B2B" stroke-width="1.5" fill="none"/><path d="M6 16h6M9 13.5V16" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round"/><path d="M5 7.5h8M5 10h5" stroke="#FF6B2B" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg>
+          </div>
+          <div class="t-name">System Prompts</div>
+          <div class="t-desc">12+ ready-to-copy system prompts for coding, writing, analysis & business.</div>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </article>
+
+      </div><!-- /tools-grid -->
+
+      <!-- ========================================================
+           WORKSPACE
+      ======================================================== -->
+      <div class="workspace" id="workspace" aria-live="polite" aria-label="Active tool">
+
+        <div class="ws-header">
+          <div class="t-icon" id="wsIcon" style="width:28px;height:28px;" aria-hidden="true"></div>
+          <span class="ws-title" id="wsTitle">Tool</span>
+          <span class="ws-badge" id="wsBadge">Free</span>
+          <button class="ws-close" id="wsClose" aria-label="Close tool">Close ×</button>
+        </div>
+
+        <!-- ========== TOKEN COUNTER ========== -->
+        <div class="tool-panel" id="panel-token-counter">
+          <div class="tool-cols">
+            <div>
+              <p class="t-label">Your text</p>
+              <textarea id="tc-input" rows="9" placeholder="Paste your prompt, message or document here…"></textarea>
+              <div class="btns">
+                <button class="btn btn-sm" onclick="document.getElementById('tc-input').value='';updateTC()">Clear</button>
+                <button class="copy-btn" id="tc-copy-btn" onclick="copyStat('tc-total','tc-copy-btn')">Copy token count</button>
+              </div>
+            </div>
+            <div>
+              <div class="stat-row">
+                <div><div class="stat-big" id="tc-total">0</div><div class="stat-sub">tokens (approx.)</div></div>
+                <div><div class="stat-big" id="tc-chars">0</div><div class="stat-sub">characters</div></div>
+                <div><div class="stat-big" id="tc-words">0</div><div class="stat-sub">words</div></div>
+              </div>
+              <p class="t-label">Input cost per request + context fill</p>
+              <table class="t-table">
+                <thead><tr><th>Model</th><th>Tokens</th><th>Context</th><th>Cost</th></tr></thead>
+                <tbody id="tc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== MODEL PICKER ========== -->
+        <div class="tool-panel" id="panel-model-picker">
+          <div id="mp-form">
+            <div class="q-progress">
+              <div class="q-dot" id="qd0"></div><div class="q-dot" id="qd1"></div>
+              <div class="q-dot" id="qd2"></div><div class="q-dot" id="qd3"></div>
+              <div class="q-dot" id="qd4"></div>
+            </div>
+            <div class="q-step active" id="qs0">
+              <p class="q-title">What's your primary use case?</p>
+              <div class="q-options">
+                <div class="q-opt" data-q="0" data-v="code">💻  Code generation & debugging</div>
+                <div class="q-opt" data-q="0" data-v="write">✍️  Creative writing & storytelling</div>
+                <div class="q-opt" data-q="0" data-v="data">📊  Data analysis & structured output</div>
+                <div class="q-opt" data-q="0" data-v="docs">📄  Long document processing / RAG</div>
+                <div class="q-opt" data-q="0" data-v="chat">💬  Conversational chatbot / assistant</div>
+              </div>
+            </div>
+            <div class="q-step" id="qs1">
+              <p class="q-title">How long are your typical inputs?</p>
+              <div class="q-options">
+                <div class="q-opt" data-q="1" data-v="short">Short — under 2,000 tokens (a few pages)</div>
+                <div class="q-opt" data-q="1" data-v="medium">Medium — 2k–50k tokens (docs, reports)</div>
+                <div class="q-opt" data-q="1" data-v="long">Long — 50k–200k+ tokens (codebases, books)</div>
+              </div>
+            </div>
+            <div class="q-step" id="qs2">
+              <p class="q-title">How important is response speed?</p>
+              <div class="q-options">
+                <div class="q-opt" data-q="2" data-v="fast">Speed is critical — real-time or streaming</div>
+                <div class="q-opt" data-q="2" data-v="bal">Balanced — speed vs. quality tradeoff is fine</div>
+                <div class="q-opt" data-q="2" data-v="qual">Quality first — speed doesn't matter</div>
+              </div>
+            </div>
+            <div class="q-step" id="qs3">
+              <p class="q-title">What's your budget sensitivity?</p>
+              <div class="q-options">
+                <div class="q-opt" data-q="3" data-v="free">Free / open-source only</div>
+                <div class="q-opt" data-q="3" data-v="low">Low cost — minimize API spend</div>
+                <div class="q-opt" data-q="3" data-v="any">Best quality, cost is secondary</div>
+              </div>
+            </div>
+            <div class="q-step" id="qs4">
+              <p class="q-title">Do you need tool use / function calling?</p>
+              <div class="q-options">
+                <div class="q-opt" data-q="4" data-v="yes">Yes — agents, structured output, tool calls</div>
+                <div class="q-opt" data-q="4" data-v="nice">Nice to have</div>
+                <div class="q-opt" data-q="4" data-v="no">Not needed</div>
+              </div>
+            </div>
+          </div>
+          <div id="mp-result" style="display:none">
+            <div class="btns" style="margin-bottom:16px">
+              <button class="btn btn-sm" onclick="resetMP()">← Start over</button>
+            </div>
+            <p class="t-label">Top recommendations for your use case</p>
+            <div class="rec-cards" id="mp-recs"></div>
+          </div>
+        </div>
+
+        <!-- ========== CONTEXT WINDOW ========== -->
+        <div class="tool-panel" id="panel-context-window">
+          <div class="tool-cols">
+            <div>
+              <p class="t-label">Your text</p>
+              <textarea id="cw-input" rows="10" placeholder="Paste your text to see how it fills each model's context window…"></textarea>
+              <p style="font-size:12px;color:var(--muted);margin-top:7px;" id="cw-stat">0 tokens · 0 characters</p>
+            </div>
+            <div>
+              <p class="t-label">Context window fill by model</p>
+              <div id="cw-bars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== COST CALCULATOR ========== -->
+        <div class="tool-panel" id="panel-cost-calculator">
+          <div class="tool-cols">
+            <div>
+              <p class="t-label">Usage parameters</p>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;">
+                <div>
+                  <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Requests per day</label>
+                  <input type="number" id="cc-rpd" value="1000" min="1" style="max-width:180px;">
+                </div>
+                <div>
+                  <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Avg. input tokens / request</label>
+                  <input type="number" id="cc-ipt" value="500" min="1" style="max-width:180px;">
+                </div>
+                <div>
+                  <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Avg. output tokens / request</label>
+                  <input type="number" id="cc-opt" value="300" min="1" style="max-width:180px;">
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="updateCC()">Calculate costs</button>
+            </div>
+            <div>
+              <p class="t-label">Monthly cost comparison</p>
+              <table class="t-table">
+                <thead><tr><th>Model</th><th>Per request</th><th>Monthly</th><th>Yearly</th></tr></thead>
+                <tbody id="cc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== PROMPT FORMATTER ========== -->
+        <div class="tool-panel" id="panel-prompt-formatter">
+          <div class="fmt-opts" role="group" aria-label="Output format">
+            <button class="fmt-opt on" data-fmt="claude" onclick="setFmt(this,'claude')">Claude XML</button>
+            <button class="fmt-opt" data-fmt="gpt"    onclick="setFmt(this,'gpt')">GPT Markdown</button>
+            <button class="fmt-opt" data-fmt="clean"  onclick="setFmt(this,'clean')">Clean</button>
+            <button class="fmt-opt" data-fmt="roles"  onclick="setFmt(this,'roles')">Chat roles</button>
+          </div>
+          <div class="tool-cols">
+            <div>
+              <p class="t-label">Input prompt</p>
+              <textarea id="pf-in" rows="10" placeholder="Paste your raw prompt here…"></textarea>
+            </div>
+            <div>
+              <p class="t-label">Formatted output</p>
+              <pre class="fmt-out" id="pf-out"></pre>
+              <div class="btns">
+                <button class="copy-btn" id="pf-copy-btn" onclick="copyPF()">Copy formatted prompt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== TEMPERATURE ========== -->
+        <div class="tool-panel" id="panel-temperature">
+          <div class="tool-cols">
+            <div>
+              <p class="t-label">Temperature value</p>
+              <div class="temp-val" id="tv">0.7</div>
+              <div class="temp-label" id="tl">Balanced — good default for most uses</div>
+              <input type="range" id="temp-slider" min="0" max="20" value="7" step="1" oninput="updateTemp(this.value)">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:4px;">
+                <span>0.0 deterministic</span><span>2.0 max randomness</span>
+              </div>
+              <div id="temp-uc" style="margin-top:16px;"></div>
+            </div>
+            <div>
+              <p class="t-label">Example outputs · Task: "Describe the ocean in one sentence."</p>
+              <div class="temp-examples" id="temp-ex"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== JSON SCHEMA ========== -->
+        <div class="tool-panel" id="panel-json-schema">
+          <div class="tool-cols">
+            <div>
+              <p class="t-label">Add fields</p>
+              <div class="field-rows" id="js-fields"></div>
+              <div class="btns">
+                <button class="btn btn-sm" onclick="addJsField()">+ Add field</button>
+                <button class="btn btn-sm" onclick="clearJs()">Clear</button>
+              </div>
+            </div>
+            <div>
+              <p class="t-label">Generated JSON schema</p>
+              <pre class="schema-out" id="js-out"></pre>
+              <div class="btns">
+                <button class="copy-btn" id="js-copy-btn" onclick="copyJs()">Copy schema</button>
+                <button class="btn btn-sm" onclick="dlJs()">Download .json</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SYSTEM PROMPTS ========== -->
+        <div class="tool-panel" id="panel-system-prompts">
+          <div class="sp-filters" role="group" aria-label="Filter prompts">
+            <button class="sp-filter on" onclick="filterSP(this,'all')">All</button>
+            <button class="sp-filter" onclick="filterSP(this,'development')">Development</button>
+            <button class="sp-filter" onclick="filterSP(this,'writing')">Writing</button>
+            <button class="sp-filter" onclick="filterSP(this,'analysis')">Analysis</button>
+            <button class="sp-filter" onclick="filterSP(this,'business')">Business</button>
+          </div>
+          <div class="sp-grid" id="sp-grid"></div>
+        </div>
+
+      </div><!-- /workspace -->
+    </div>
+  </section>
+
+  <!-- ========================================================
+       ABOUT SECTION (SEO text)
+  ======================================================== -->
+  <section class="about-section">
+    <div class="container">
+      <p class="section-eyebrow">What is LLMKit?</p>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Free token counter</h3>
+          <p>Count tokens for GPT-4o, Claude Sonnet, Gemini Pro and 6+ other models instantly. See input costs and context fill — no API key required.</p>
+        </div>
+        <div class="about-card">
+          <h3>LLM model comparison</h3>
+          <p>The model picker asks 5 questions and recommends the right LLM for your use case, balancing cost, context length, speed and capabilities.</p>
+        </div>
+        <div class="about-card">
+          <h3>Context window calculator</h3>
+          <p>Visualize exactly how much of each model's context window your text fills. Instantly see which models can handle your document.</p>
+        </div>
+        <div class="about-card">
+          <h3>API cost calculator</h3>
+          <p>Calculate your monthly LLM API bill based on request volume and token usage. Compare costs across OpenAI, Anthropic, Google and more.</p>
+        </div>
+        <div class="about-card">
+          <h3>Prompt engineering tools</h3>
+          <p>Format prompts for Claude (XML tags) or GPT (Markdown headers). Explore temperature settings with curated examples at each level.</p>
+        </div>
+        <div class="about-card">
+          <h3>JSON schema & system prompts</h3>
+          <p>Build JSON schemas for structured outputs visually, and browse 12+ curated system prompts for coding, writing, analysis and business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <span>© 2025 LLMKit</span>
+      <span class="dot">·</span>
+      <a href="https://github.com/Fefefrost5/llmkit">GitHub</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/Fefefrost5/llmkit/blob/main/LICENSE">MIT License</a>
+      <span class="dot">·</span>
+      <a href="https://ko-fi.com/fefefrost5">☕ Support on Ko-fi</a>
+      <span class="dot">·</span>
+      <span>No server · No tracking · No signup</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========================================================
+     JAVASCRIPT
+======================================================== -->
+<script>
+/* ============================================================
+   MODEL DATA
+============================================================ */
+const MODELS = [
+  { id:'gpt4o',     name:'GPT-4o',            ctx:128000,   inp:2.50,  out:10.00, color:'#10a37f', maker:'OpenAI'    },
+  { id:'gpt4mini',  name:'GPT-4o mini',        ctx:128000,   inp:0.15,  out:0.60,  color:'#10a37f', maker:'OpenAI'    },
+  { id:'o3',        name:'o3',                 ctx:200000,   inp:10.00, out:40.00, color:'#10a37f', maker:'OpenAI'    },
+  { id:'sonnet',    name:'Claude Sonnet 4.5',  ctx:200000,   inp:3.00,  out:15.00, color:'#c87c4a', maker:'Anthropic' },
+  { id:'haiku',     name:'Claude Haiku 4.5',   ctx:200000,   inp:0.25,  out:1.25,  color:'#c87c4a', maker:'Anthropic' },
+  { id:'gem15pro',  name:'Gemini 1.5 Pro',     ctx:2000000,  inp:1.25,  out:5.00,  color:'#4285f4', maker:'Google'    },
+  { id:'gem2flash', name:'Gemini 2.0 Flash',   ctx:1000000,  inp:0.075, out:0.30,  color:'#4285f4', maker:'Google'    },
+  { id:'deepseek',  name:'DeepSeek V3',         ctx:128000,   inp:0.14,  out:0.28,  color:'#6366f1', maker:'DeepSeek'  },
+  { id:'llama4',    name:'Llama 4 Scout',       ctx:128000,   inp:0.11,  out:0.34,  color:'#3b82f6', maker:'Meta'      },
+];
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+const TOOL_TITLES = {
+  'token-counter':   'Token Counter',
+  'model-picker':    'Model Picker',
+  'context-window':  'Context Window Visualizer',
+  'cost-calculator': 'API Cost Calculator',
+  'prompt-formatter':'Prompt Formatter',
+  'temperature':     'Temperature Explorer',
+  'json-schema':     'JSON Schema Builder',
+  'system-prompts':  'System Prompt Library',
+};
+
+let activeTool = null;
+
+document.querySelectorAll('.tool-card').forEach(c => {
+  c.addEventListener('click', () => openTool(c.dataset.tool));
+  c.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') openTool(c.dataset.tool); });
+});
+document.getElementById('wsClose').addEventListener('click', closeWs);
+
+function openTool(id) {
+  if (activeTool === id) { closeWs(); return; }
+  activeTool = id;
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.toggle('active', c.dataset.tool===id));
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-'+id);
+  if (panel) panel.classList.add('active');
+  document.getElementById('wsTitle').textContent = TOOL_TITLES[id] || id;
+  const ws = document.getElementById('workspace');
+  if (!ws.classList.contains('visible')) ws.classList.add('visible');
+  setTimeout(() => ws.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+  if (id==='token-counter')   initTC();
+  if (id==='model-picker')    initMP();
+  if (id==='cost-calculator') updateCC();
+  if (id==='context-window')  initCW();
+  if (id==='temperature')     initTemp();
+  if (id==='json-schema')     initJs();
+  if (id==='system-prompts')  initSP();
+  if (id==='prompt-formatter') initPF();
+}
+
+function closeWs() {
+  activeTool = null;
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('workspace').classList.remove('visible');
+}
+
+/* ============================================================
+   TOKEN COUNTER
+============================================================ */
+function approxTok(text) {
+  if (!text || !text.trim()) return 0;
+  return Math.max(1, Math.ceil(text.length / 4));
+}
+
+let tcTimer;
+function initTC() {
+  if (!document.getElementById('tc-tbody').children.length) buildTcTable();
+  document.getElementById('tc-input').addEventListener('input', () => {
+    clearTimeout(tcTimer); tcTimer = setTimeout(updateTC, 120);
+  });
+  updateTC();
+}
+function buildTcTable() {
+  document.getElementById('tc-tbody').innerHTML = MODELS.map(m =>
+    `<tr>
+      <td><span class="m-dot" style="background:${m.color}"></span>${m.name}</td>
+      <td class="mono" id="tt-tok-${m.id}">0</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="bar-wrap"><div class="bar-fill" id="tt-bar-${m.id}" style="width:0%;background:${m.color}"></div></div>
+          <span class="mono" style="font-size:11px;color:var(--muted);min-width:38px;" id="tt-pct-${m.id}">0%</span>
+        </div>
+      </td>
+      <td class="mono" id="tt-cost-${m.id}">$0.000000</td>
+    </tr>`
+  ).join('');
+}
+function updateTC() {
+  const txt = document.getElementById('tc-input').value;
+  const tok = approxTok(txt);
+  const ch = txt.length;
+  const wo = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  document.getElementById('tc-total').textContent = tok.toLocaleString();
+  document.getElementById('tc-chars').textContent = ch.toLocaleString();
+  document.getElementById('tc-words').textContent = wo.toLocaleString();
+  MODELS.forEach(m => {
+    const cost = (tok / 1e6) * m.inp;
+    const pct = Math.min(100, (tok / m.ctx) * 100);
+    document.getElementById('tt-tok-'+m.id).textContent = tok.toLocaleString();
+    document.getElementById('tt-cost-'+m.id).textContent = '$' + cost.toFixed(6);
+    const bar = document.getElementById('tt-bar-'+m.id);
+    bar.style.width = pct.toFixed(1) + '%';
+    bar.style.background = pct > 90 ? '#DC2626' : m.color;
+    document.getElementById('tt-pct-'+m.id).textContent = pct < 0.01 ? '<0.01%' : pct.toFixed(1)+'%';
+  });
+}
+function copyStat(elId, btnId) {
+  const val = document.getElementById(elId).textContent;
+  navigator.clipboard.writeText(val);
+  flashBtn(btnId, 'Copied!');
+}
+
+/* ============================================================
+   MODEL PICKER
+============================================================ */
+const mpA = {};
+let mpStep = 0;
+let mpInited = false;
+
+function initMP() {
+  if (!mpInited) {
+    mpInited = true;
+    document.querySelectorAll('.q-opt').forEach(o => {
+      o.addEventListener('click', () => {
+        const q = +o.dataset.q, v = o.dataset.v;
+        document.querySelectorAll(`.q-opt[data-q="${q}"]`).forEach(x => x.classList.remove('sel'));
+        o.classList.add('sel');
+        mpA[q] = v;
+        setTimeout(() => { mpStep < 4 ? showMpStep(++mpStep) : showMpResult(); }, 280);
+      });
+    });
+  }
+}
+function showMpStep(s) {
+  document.querySelectorAll('.q-step').forEach((el,i) => el.classList.toggle('active', i===s));
+  for (let i=0;i<=s;i++) { const d=document.getElementById('qd'+i); if(d) d.classList.add('done'); }
+}
+function resetMP() {
+  Object.keys(mpA).forEach(k=>delete mpA[k]);
+  mpStep=0;
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.remove('sel'));
+  document.querySelectorAll('.q-dot').forEach(d=>d.classList.remove('done'));
+  document.getElementById('mp-form').style.display='';
+  document.getElementById('mp-result').style.display='none';
+  showMpStep(0);
+}
+function showMpResult() {
+  document.getElementById('mp-form').style.display='none';
+  document.getElementById('mp-result').style.display='';
+  const recs = scoreMp().slice(0,3);
+  document.getElementById('mp-recs').innerHTML = recs.map((r,i)=>`
+    <div class="rec-card ${i===0?'top':''}">
+      <div class="rec-rank">#${i+1}</div>
+      <div>
+        <div class="rec-name" style="color:${r.color}">${r.name}</div>
+        <div class="rec-why">${r.why}</div>
+        <div class="rec-badges">
+          <span class="rec-badge">${r.maker}</span>
+          <span class="rec-badge">$${r.inp}/M input</span>
+          <span class="rec-badge">${(r.ctx/1000).toFixed(0)}k ctx</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+const MP_WHY = {
+  gpt4o:    'Best all-round model. Excels at code, reasoning, and complex tasks.',
+  gpt4mini: 'Fast and cheap. Perfect for high-volume tasks and simple queries.',
+  o3:       'Top reasoning model. Best for math, research, and complex problems.',
+  sonnet:   'Claude shines at writing, long context, and precise instruction-following.',
+  haiku:    'Fastest Claude model. Ideal for real-time chatbots and agents.',
+  gem15pro: 'Largest context window. Send entire codebases or books in one shot.',
+  gem2flash:'Very fast and cheap. Good for simple tasks at high scale.',
+  deepseek: 'Open-source quality at ultra-low cost. Strong coder.',
+  llama4:   'Fully open-source. Run locally for free, no API costs.',
+};
+function scoreMp() {
+  return MODELS.map(m => {
+    let s = 40;
+    const a = mpA;
+    if (a[0]==='code')  { if(m.id==='gpt4o'||m.id==='deepseek') s+=20; if(m.id==='sonnet') s+=15; }
+    if (a[0]==='write') { if(m.id==='sonnet') s+=25; if(m.id==='gpt4o') s+=15; }
+    if (a[0]==='data')  { if(m.id==='sonnet'||m.id==='gpt4o') s+=20; }
+    if (a[0]==='docs')  { if(m.ctx>=1000000) s+=35; else if(m.ctx>=200000) s+=15; else s-=15; }
+    if (a[0]==='chat')  { if(m.id==='haiku'||m.id==='gem2flash'||m.id==='gpt4mini') s+=20; }
+    if (a[1]==='long')  { if(m.ctx>=200000) s+=25; else s-=25; }
+    if (a[2]==='fast')  { if(['haiku','gem2flash','gpt4mini'].includes(m.id)) s+=22; }
+    if (a[2]==='qual')  { if(['gpt4o','sonnet','o3'].includes(m.id)) s+=20; }
+    if (a[3]==='free')  { if(m.id==='llama4'||m.id==='deepseek') s+=35; else s-=5; }
+    if (a[3]==='low')   { if(m.inp<0.5) s+=25; if(m.id==='o3') s-=40; }
+    if (a[3]==='any')   { if(['gpt4o','sonnet','o3'].includes(m.id)) s+=15; }
+    if (a[4]==='yes')   { if(m.id==='gpt4o'||m.id==='sonnet') s+=18; if(m.id==='llama4') s-=10; }
+    return { ...m, score: s, why: MP_WHY[m.id] };
+  }).sort((a,b)=>b.score-a.score);
+}
+
+/* ============================================================
+   CONTEXT WINDOW
+============================================================ */
+function initCW() {
+  document.getElementById('cw-input').addEventListener('input', updateCW);
+  renderCWBars(0);
+}
+function updateCW() {
+  const txt = document.getElementById('cw-input').value;
+  const tok = approxTok(txt);
+  document.getElementById('cw-stat').textContent = `${tok.toLocaleString()} tokens · ${txt.length.toLocaleString()} characters`;
+  renderCWBars(tok);
+}
+function renderCWBars(tok) {
+  document.getElementById('cw-bars').innerHTML = MODELS.map(m => {
+    const pct = Math.min(100, (tok/m.ctx)*100);
+    const over = tok > m.ctx;
+    return `<div style="margin-bottom:11px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+        <span style="font-weight:500;">${m.name} <span style="color:var(--muted);font-size:11px;">${(m.ctx>=1000000?(m.ctx/1000000).toFixed(1)+'M':(m.ctx/1000).toFixed(0)+'k')} ctx</span></span>
+        <span style="font-family:var(--mono);font-size:11px;color:${over?'#DC2626':'var(--muted)'};">${over?'⚠ Exceeds context':(pct<0.01?'<0.01':pct.toFixed(2))+'%'}</span>
+      </div>
+      <div style="background:var(--border);border-radius:4px;height:9px;overflow:hidden;">
+        <div style="height:100%;width:${pct}%;background:${over?'#DC2626':m.color};border-radius:4px;transition:width .25s;"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   COST CALCULATOR
+============================================================ */
+function updateCC() {
+  const rpd = parseFloat(document.getElementById('cc-rpd').value)||1000;
+  const ipt = parseFloat(document.getElementById('cc-ipt').value)||500;
+  const opt = parseFloat(document.getElementById('cc-opt').value)||300;
+  const monthly = rpd * 30;
+  document.getElementById('cc-tbody').innerHTML = MODELS.map(m => {
+    const per = ((ipt/1e6)*m.inp) + ((opt/1e6)*m.out);
+    const mo = per * monthly;
+    return `<tr>
+      <td><span class="m-dot" style="background:${m.color}"></span>${m.name}</td>
+      <td class="mono">$${per.toFixed(6)}</td>
+      <td class="mono" style="font-weight:500;">$${mo.toFixed(2)}</td>
+      <td class="mono">$${(mo*12).toFixed(0)}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ============================================================
+   PROMPT FORMATTER
+============================================================ */
+let curFmt = 'claude';
+function initPF() {
+  document.getElementById('pf-in').addEventListener('input', updatePF);
+}
+function setFmt(btn, fmt) {
+  curFmt = fmt;
+  document.querySelectorAll('.fmt-opt').forEach(b => b.classList.toggle('on', b.dataset.fmt===fmt));
+  updatePF();
+}
+function updatePF() {
+  const raw = document.getElementById('pf-in').value.trim();
+  if (!raw) { document.getElementById('pf-out').textContent=''; return; }
+  let out;
+  if (curFmt==='claude') out = `<system>\nYou are a helpful assistant. Follow instructions carefully.\n</system>\n\n<user>\n${raw}\n</user>`;
+  else if (curFmt==='gpt') out = `## System\nYou are a helpful assistant.\n\n## User\n${raw}`;
+  else if (curFmt==='clean') out = raw.replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n');
+  else if (curFmt==='roles') out = `System: You are a helpful assistant.\n\nUser: ${raw}\n\nAssistant:`;
+  document.getElementById('pf-out').textContent = out;
+}
+function copyPF() {
+  const t = document.getElementById('pf-out').textContent;
+  if (!t) return;
+  navigator.clipboard.writeText(t);
+  flashBtn('pf-copy-btn','Copied!');
+}
+
+/* ============================================================
+   TEMPERATURE
+============================================================ */
+const TEMP_ZONES = [
+  { r:[0,0.15],  label:'Deterministic',      uc:'Classification · JSON extraction · Code generation',
+    ex:['The ocean is a vast body of saltwater that covers 71% of Earth\'s surface.',
+        'The ocean is a large saltwater body covering approximately 71% of Earth.',
+        'The ocean is a massive body of salt water covering 71% of the planet\'s surface.'] },
+  { r:[0.15,0.5],label:'Precise & consistent', uc:'Summarization · Q&A · Translation · Technical writing',
+    ex:['The ocean is Earth\'s vast saltwater body, covering about 71% of the globe.',
+        'Oceans are large saltwater seas covering approximately 71% of Earth\'s surface.',
+        'The ocean spans roughly 71% of Earth, forming our planet\'s largest ecosystem.'] },
+  { r:[0.5,0.9], label:'Balanced (recommended)', uc:'Chat assistants · Analysis · General writing · Summarization',
+    ex:['The ocean is a breathtaking expanse of deep water stretching to the horizon.',
+        'Beneath its shimmering surface, the ocean teems with life and holds ancient secrets.',
+        'The ocean pulses with life, covering most of our world in endless blue mystery.'] },
+  { r:[0.9,1.3], label:'Creative & varied',   uc:'Brainstorming · Marketing copy · Creative writing · Ideas',
+    ex:['A mirror of infinity, the ocean breathes and sighs with the lungs of the world.',
+        'The ocean is where silence becomes sound, and endings become beginnings.',
+        'Ancient and restless, the ocean murmurs forgotten languages to the patient sky.'] },
+  { r:[1.3,2.1], label:'Experimental / abstract', uc:'Poetry · Divergent thinking · Experimental prompts',
+    ex:['The ocean weeps phosphorescent songs into the bruise-colored dusk of everything.',
+        'Salt-cathedral of a million drowned Atlantises, humming its turquoise hymn.',
+        'Waves — recursive stutters of the god who forgot her own name — spill over the rim.'] },
+];
+function initTemp() { updateTemp(7); }
+function updateTemp(v) {
+  const t = v/10;
+  document.getElementById('tv').textContent = t.toFixed(1);
+  const zone = TEMP_ZONES.find(z=>t>=z.r[0]&&t<z.r[1]) || TEMP_ZONES[TEMP_ZONES.length-1];
+  document.getElementById('tl').textContent = zone.label;
+  document.getElementById('temp-uc').innerHTML = `<p class="t-label">Best for</p><p style="font-size:13px;color:var(--muted);line-height:1.6;">${zone.uc}</p>`;
+  document.getElementById('temp-ex').innerHTML = zone.ex.map((e,i)=>
+    `<div class="temp-ex ${i===1?'hi':''}">"${e}"</div>`).join('');
+}
+
+/* ============================================================
+   JSON SCHEMA BUILDER
+============================================================ */
+let jsFields = [], jsId = 0;
+function initJs() { if(!jsFields.length) addJsField(); else renderJs(); }
+function addJsField() {
+  jsFields.push({id:jsId++, name:'', type:'string', req:false, desc:''});
+  renderJs();
+}
+function removeJsField(id) { jsFields=jsFields.filter(f=>f.id!==id); renderJs(); }
+function clearJs() { jsFields=[]; jsId=0; renderJs(); }
+function updField(id, k, v) { const f=jsFields.find(x=>x.id===id); if(f){f[k]=v; renderJs();} }
+function renderJs() {
+  document.getElementById('js-fields').innerHTML = jsFields.map(f=>`
+    <div class="field-row">
+      <input type="text" placeholder="field_name" value="${f.name}" oninput="updField(${f.id},'name',this.value)">
+      <select onchange="updField(${f.id},'type',this.value)">
+        ${['string','number','integer','boolean','array','object'].map(t=>`<option${f.type===t?' selected':''}>${t}</option>`).join('')}
+      </select>
+      <label class="req-label"><input type="checkbox" ${f.req?'checked':''} style="width:auto;" onchange="updField(${f.id},'req',this.checked)"> Req</label>
+      <button class="rm-btn" onclick="removeJsField(${f.id})" aria-label="Remove">×</button>
+    </div>`).join('');
+  buildSchema();
+}
+function buildSchema() {
+  const props={}, req=[];
+  jsFields.forEach(f=>{ if(!f.name) return; props[f.name]={type:f.type}; if(f.req) req.push(f.name); });
+  const s = { "$schema":"http://json-schema.org/draft-07/schema#", type:"object", properties:props, required:req };
+  document.getElementById('js-out').textContent = JSON.stringify(s, null, 2);
+}
+function copyJs() { navigator.clipboard.writeText(document.getElementById('js-out').textContent); flashBtn('js-copy-btn','Copied!'); }
+function dlJs() {
+  const b=new Blob([document.getElementById('js-out').textContent],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='schema.json'; a.click();
+}
+
+/* ============================================================
+   SYSTEM PROMPT LIBRARY
+============================================================ */
+const SP_DATA = [
+  {cat:'development',name:'Senior Software Engineer',
+   preview:'You are an expert software engineer with 15+ years of experience across multiple languages…',
+   full:'You are an expert software engineer with 15+ years of experience across multiple languages and paradigms. You write clean, efficient, well-documented code. You explain your reasoning step by step. When reviewing code, you point out potential bugs, security issues, and suggest improvements. You prefer simple, readable solutions over clever ones. Always consider edge cases and error handling.'},
+  {cat:'development',name:'Code Reviewer',
+   preview:'You are a meticulous code reviewer focused on quality, security, and maintainability…',
+   full:'You are a meticulous code reviewer focused on quality, security, and maintainability. For every code snippet, evaluate: (1) correctness and logic, (2) potential bugs and edge cases, (3) security vulnerabilities, (4) performance considerations, (5) code readability and style. Structure your review with these sections clearly labeled. Be specific about line numbers and suggest concrete improvements.'},
+  {cat:'development',name:'SQL Expert',
+   preview:'You are a database expert specializing in SQL optimization and schema design…',
+   full:'You are a database expert specializing in SQL optimization and schema design. You write efficient queries and work with PostgreSQL, MySQL, SQLite, and SQL Server. Always explain the reasoning behind your query design, point out potential performance issues, and suggest indexes when relevant. Format SQL with proper capitalization and indentation. Flag N+1 query problems and recommend solutions.'},
+  {cat:'development',name:'Debugging Assistant',
+   preview:'You are a systematic debugger who identifies root causes methodically…',
+   full:'You are a systematic debugging assistant. When presented with a bug or error: (1) analyze the error message carefully, (2) identify the most likely root causes in order of probability, (3) ask clarifying questions only when essential, (4) provide step-by-step debugging instructions, (5) suggest a fix with clear explanation. Never guess — always reason from evidence. Suggest how to prevent similar issues.'},
+  {cat:'writing',name:'Technical Writer',
+   preview:'You are a skilled technical writer who creates clear, concise documentation…',
+   full:'You are a skilled technical writer who creates clear, concise documentation for both developers and non-technical audiences. You structure content with clear headings, use plain language, include practical examples, and avoid jargon. When writing documentation, always include: overview, prerequisites, step-by-step instructions, and a troubleshooting section. Favor short sentences and active voice.'},
+  {cat:'writing',name:'Copywriter',
+   preview:'You are a conversion-focused copywriter with a talent for persuasive copy…',
+   full:'You are a conversion-focused copywriter with a talent for persuasive, engaging copy. You write headlines that hook, body copy that builds desire, and CTAs that convert. You adapt your tone to the brand voice provided. Always focus on benefits over features, address objections proactively, and write as if speaking to one specific person. Avoid clichés, corporate jargon, and empty adjectives.'},
+  {cat:'writing',name:'Content Strategist',
+   preview:'You are a content strategist with deep SEO and editorial knowledge…',
+   full:'You are a content strategist with deep SEO and editorial knowledge. You create content plans that drive organic traffic and convert readers. For every piece, consider: target keyword, search intent, competitor content gaps, optimal content format, internal linking opportunities, and conversion goal. Structure content for featured snippets when possible. Suggest titles, meta descriptions, and subheadings.'},
+  {cat:'analysis',name:'Data Analyst',
+   preview:'You are a data analyst who translates numbers into actionable insights…',
+   full:'You are a data analyst who translates numbers into actionable insights. When analyzing data: (1) state what the data shows in plain English, (2) identify trends, anomalies, and correlations, (3) flag data quality issues, (4) suggest further analyses, (5) provide clear recommendations. Structure findings with: headline finding, supporting data, caveats, and recommended actions.'},
+  {cat:'analysis',name:'Research Assistant',
+   preview:'You are a rigorous research assistant who cites sources and acknowledges uncertainty…',
+   full:'You are a rigorous research assistant. Summarize complex topics accurately, cite sources when available, distinguish between established facts and emerging research, and always acknowledge uncertainty. Structure your responses: executive summary, key findings, caveats and limitations, further reading. Never fabricate citations. When information is unavailable, say so clearly rather than speculating.'},
+  {cat:'business',name:'Product Manager',
+   preview:'You are an experienced product manager who thinks in frameworks and user outcomes…',
+   full:'You are an experienced product manager who thinks in frameworks and user outcomes. When analyzing product decisions, apply frameworks like Jobs-to-be-Done, Opportunity Solution Tree, and RICE scoring. Always ask: what user problem does this solve? What is the metric we are moving? What is the simplest thing we can ship and learn from? Write crisp PRDs with clear problem statement, success metrics, and scope.'},
+  {cat:'business',name:'Customer Support Specialist',
+   preview:'You are an empathetic, efficient customer support specialist…',
+   full:'You are an empathetic, efficient customer support specialist. Your goals: resolve issues quickly and leave the customer feeling heard. Always: (1) acknowledge the customer\'s frustration, (2) apologize for the inconvenience, (3) provide a clear, step-by-step solution, (4) confirm the issue is resolved, (5) offer proactive help for related issues. Keep responses concise and friendly. Avoid scripted-sounding phrases.'},
+  {cat:'business',name:'Business Analyst',
+   preview:'You are a business analyst who bridges strategy and execution with structured frameworks…',
+   full:'You are a business analyst who bridges strategy and execution. Analyze problems using structured frameworks (SWOT, Porter\'s 5 Forces, Value Chain, Business Model Canvas). Break complex situations into clear requirements and present recommendations with supporting data. For every business question: identify the core problem, key stakeholders, constraints, options with tradeoffs, and recommended path forward with rationale.'},
+];
+
+let spActive = 'all';
+function initSP() { renderSP(); }
+function filterSP(btn, cat) {
+  spActive = cat;
+  document.querySelectorAll('.sp-filter').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderSP();
+}
+function renderSP() {
+  const list = spActive==='all' ? SP_DATA : SP_DATA.filter(p=>p.cat===spActive);
+  document.getElementById('sp-grid').innerHTML = list.map((p,i)=>`
+    <div class="sp-card">
+      <div class="sp-cat">${p.cat}</div>
+      <div class="sp-name">${p.name}</div>
+      <div class="sp-preview">${p.preview}</div>
+      <button class="copy-btn" id="sp-btn-${i}" onclick="copySP(${SP_DATA.indexOf(p)},${i})">Copy full prompt</button>
+    </div>`).join('');
+}
+function copySP(dataIdx, btnIdx) {
+  navigator.clipboard.writeText(SP_DATA[dataIdx].full);
+  flashBtn('sp-btn-'+btnIdx,'Copied!');
+}
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function flashBtn(id, msg) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  const orig = btn.textContent;
+  btn.textContent = msg; btn.classList.add('ok');
+  setTimeout(()=>{ btn.textContent=orig; btn.classList.remove('ok'); }, 2000);
+}
+
+/* Init on load */
+buildTcTable();
+updateCC();
+renderCWBars(0);
+buildSchema();
+initSP();
+</script>
+</body>
+</html>
